@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz Navidad les desea ARCHIVO</title>
+<meta name="claude:search" content="Tarjeta navideña animada que se abre al escanear un código QR. Muestra una noche de nieve con luces que parpadean, un trineo de Santa con dos renos que cruza el cielo, una tarjeta con un árbol de cinta dorada y corazones, y el mensaje les desea ARCHIVO con letras brillantes. Estilo de postal o felicitación digital de fin de año.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&family=Great+Vibes&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, de postal navideña de oficina
+   IDEA: una tarjeta de Navidad que cobra vida en el celular
+   PICTURE: trineo con Santa y renos cruzando un cielo nevado
+   COLOUR and TYPE: noche azul profundo, rojo brillo, dorado; Pacifico + Fredoka
+   LAYOUT: una sola pantalla vertical, mensaje al centro, trineo arriba, reno sentado abajo */
+:root{color-scheme:dark;--night:#0b1d3a;--night2:#163a6b;--red:#e8525e;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--night2),var(--night) 70%);color:#fff;font:16px/1.5 'Fredoka',system-ui,sans-serif;overflow:hidden}
+@media (max-height:760px){.wish{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.lights{position:fixed;top:-6px;left:0;right:0;height:70px;z-index:5;pointer-events:none}
+.lights svg{width:100%;height:100%}
+.b{animation:blink 1.6s infinite}
+.b:nth-of-type(3n){animation-delay:.5s}.b:nth-of-type(3n+1){animation-delay:1s}
+@keyframes blink{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.35;filter:none}}
+.moon{position:fixed;top:12%;right:8%;width:70px;height:70px;border-radius:50%;background:#fff6d8;box-shadow:0 0 40px 10px rgba(255,240,190,.35);z-index:0}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+</style>
+<div class="moon"></div>
+<canvas id="snow"></canvas>
+<div class="lights"><svg viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true" id="lights"></svg></div>
+
+<style>
+.sky{position:fixed;left:0;right:0;top:9%;height:26vh;z-index:3;pointer-events:none}
+.train{position:absolute;top:0;left:0;display:flex;align-items:flex-end;gap:0;animation:fly 13s linear infinite;will-change:transform}
+.train img{display:block;height:clamp(70px,15vh,140px);width:auto;animation:bob 1.2s ease-in-out infinite}
+.train img.s{height:clamp(95px,21vh,190px);animation-delay:.3s}
+.train img:nth-child(2){animation-delay:.6s}.train img:nth-child(4){animation-delay:.9s}
+@keyframes fly{0%{transform:translateX(-100%) translateY(10px) rotate(3deg)}50%{transform:translateX(calc(50vw - 50%)) translateY(-14px) rotate(-2deg)}100%{transform:translateX(105vw) translateY(10px) rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.train .dust{position:absolute;right:-60px;bottom:30%;width:80px;height:20px;background:radial-gradient(circle,#fff8 2px,transparent 3px) 0 0/14px 14px;opacity:.8}
+</style>
+<div class="sky"><div class="train">
+  <img class="s" src="santa.png" alt="Santa en su trineo con la cara del Lic. Zalles">
+  <img src="reno1.png" alt="Reno saltando con la cara de un compañero">
+  <img src="reno2.png" alt="Reno saltando con la cara de un compañero">
+  <img src="reno3.png" alt="Reno saltando con la cara de Aidaluz">
+</div></div>
+
+<style>
+.card{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32vh 16px 19vh}
+.glit{background:linear-gradient(110deg,var(--a) 20%,#fff 35%,var(--a) 50%,var(--b) 70%,var(--a)) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 0 14px rgba(255,255,255,.35))}
+@keyframes shine{to{background-position:-250% 0}}
+h1{margin:0;font:400 clamp(44px,13vw,110px)/1.15 'Pacifico',cursive;--a:#e8525e;--b:#ff9aa2;animation:shine 3s linear infinite,pop 1s cubic-bezier(.3,1.6,.5,1) both}
+.tree{margin:0;padding:0;background:none;filter:drop-shadow(0 0 10px rgba(255,215,140,.45));animation:pop 1s cubic-bezier(.3,1.6,.5,1) both}
+.tree svg{display:block;height:min(38vh,100vw);width:auto;aspect-ratio:2/3;cursor:pointer;overflow:visible}
+.rib{fill:none;stroke:url(#gold);stroke-width:6;stroke-linecap:round}
+.ribh{fill:none;stroke:#fff6d6;stroke-width:1.6;stroke-linecap:round;opacity:.8}
+.hrt{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0)}
+.hrt.on{animation:hpop .5s cubic-bezier(.3,1.8,.5,1) forwards,beat 1.6s .6s ease-in-out infinite}
+@keyframes hpop{to{transform:scale(1)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.star{transform-box:fill-box;transform-origin:50% 50%;animation:tw 2s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(12deg)}}
+.rays line{stroke:#f2cf74;stroke-width:1.5;stroke-linecap:round;animation:ray 1.6s ease-in-out infinite}
+@keyframes ray{50%{opacity:.2}}
+.feliz{font:500 26px 'Cormorant Garamond',serif;letter-spacing:.45em;fill:#fff3d6;opacity:0;transition:opacity 1s}
+.nav{font:84px 'Great Vibes',cursive;fill:url(#gold)}
+.show{opacity:1}
+@keyframes glow{50%{box-shadow:0 0 0 4px #f6dc8f,0 14px 40px rgba(0,0,0,.45),0 0 90px rgba(255,215,140,.6)}}
+.les{margin:6px 0 2px;font-weight:600;font-size:clamp(20px,5vw,34px);color:#ffe9c7;animation:pop .8s 1s cubic-bezier(.3,1.6,.5,1) both}
+.arch{display:flex;gap:.04em;justify-content:center;font:700 clamp(40px,12vw,100px)/1 'Fredoka',sans-serif}
+.arch span{--a:#e2a26b;--b:#ffd79a;display:inline-block;animation:shine 3s linear infinite,drop .7s cubic-bezier(.3,1.6,.5,1) both,wig 2.4s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes drop{0%{transform:translateY(-60vh);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wig{0%,100%{rotate:0deg}50%{rotate:-4deg}}
+.wish{margin-top:8px;max-width:30ch;color:#dfe8ff;font-size:clamp(13px,3.4vw,17px);animation:pop .8s 2.4s both}
+</style>
+<main class="card">
+  <h1 class="tree" aria-label="¡Feliz Navidad!"><svg viewBox="0 0 360 540" id="tree" role="img" aria-label="Árbol de cinta dorada con corazones y el texto Feliz Navidad">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6b1c"/><stop offset=".3" stop-color="#e8c66a"/><stop offset=".5" stop-color="#fff2c2"/><stop offset=".7" stop-color="#d9a940"/><stop offset="1" stop-color="#9a6b1c"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;-1 0" dur="6s" repeatCount="indefinite"/></linearGradient>
+      <radialGradient id="hg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".5" stop-color="#d4141c"/><stop offset="1" stop-color="#7d0a10"/></radialGradient>
+      <clipPath id="wr"><rect id="wrr" x="0" y="400" width="0" height="120"/></clipPath>
+    </defs>
+    <g class="rays" id="rays"></g>
+    <path class="star" d="M182 46l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="url(#gold)" stroke="#b07a1e" stroke-width="1"/>
+    <path id="rib" class="rib"/>
+    <path id="ribh" class="ribh"/>
+    <g id="hearts"></g>
+    <text class="feliz" id="feliz" x="186" y="418" text-anchor="middle">FELIZ</text>
+    <text class="nav" x="180" y="488" text-anchor="middle" clip-path="url(#wr)">Navidad</text>
+    <g id="foot" opacity="0" style="transition:opacity 1s"><line x1="110" y1="514" x2="166" y2="514" stroke="#e8c66a" stroke-width="1.4"/><line x1="194" y1="514" x2="250" y2="514" stroke="#e8c66a" stroke-width="1.4"/><path d="M180 521l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z" fill="url(#hg)"/></g>
+  </svg></h1>
+  <p class="les">les desea</p>
+  <div class="arch" aria-label="ARCHIVO" id="arch"></div>
+  <p class="wish">Que estas fiestas lleguen llenas de paz, amor y alegría. ¡Próspero Año Nuevo 2027!</p>
+</main>
+
+<style>
+.ground{position:fixed;left:-5%;right:-5%;bottom:-40px;height:110px;background:#f4f8ff;border-radius:50% 50% 0 0/60% 60% 0 0;z-index:2;box-shadow:0 -6px 30px rgba(255,255,255,.25)}
+.lazy{position:fixed;left:3%;bottom:10px;z-index:6;width:clamp(90px,24vw,170px);animation:hop 1.8s ease-in-out infinite;transform-origin:50% 100%}
+.lazy img{width:100%;display:block}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+.bubble{position:absolute;left:78%;top:4%;white-space:nowrap;background:#fff;color:#7a2421;font-weight:600;font-size:clamp(12px,3.2vw,16px);padding:6px 12px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:pop .6s 3.2s both}
+.bubble::after{content:"";position:absolute;left:10px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+</style>
+<style>
+.mbtn{position:fixed;right:14px;bottom:14px;z-index:8;min-width:44px;height:44px;padding:0 16px;border:0;border-radius:22px;background:#c0262f;color:#fff;font:600 15px 'Fredoka',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+.mbtn:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.mhint{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:8;background:rgba(255,255,255,.92);color:#7a2421;font-weight:600;font-size:14px;padding:6px 14px;border-radius:14px;animation:pop .6s 3s both}
+</style>
+<div class="ground"></div>
+<audio id="mus" src="musica.mp3" loop preload="auto"></audio>
+<button class="mbtn" id="mbtn" type="button" aria-pressed="false">♪ Música</button>
+<span class="mhint" id="mhint">Toca la pantalla para escuchar la música</span>
+
+<script>
+{
+  const word='ARCHIVO', el=document.getElementById('arch');
+  el.innerHTML=[...word].map((c,i)=>`<span class="glit" aria-hidden="true" style="animation-delay:0s,${1+i*.15}s,${i*.2}s">${c}</span>`).join('');
+
+  const L=document.getElementById('lights'), cols=['#e53935','#43a047','#fdd835','#1e88e5','#ec407a','#ff9800'];
+  let s='<path d="M0 10 Q 50 40 100 10 T 200 10 T 300 10 T 400 10 T 500 10 T 600 10 T 700 10 T 800 10 T 900 10 T 1000 10" fill="none" stroke="#1d3b22" stroke-width="3"/>';
+  for(let i=0;i<20;i++){const x=25+i*50,y=10+(i%2?0:22);s+=`<g class="b" style="color:${cols[i%6]}"><rect x="${x-4}" y="${y}" width="8" height="7" fill="#555"/><ellipse cx="${x}" cy="${y+18}" rx="7" ry="12" fill="${cols[i%6]}"/></g>`}
+  L.innerHTML=s;
+
+  const cv=document.getElementById('snow'), ctx=cv.getContext('2d'); let W,H,fl=[];
+  const size=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio};
+  size(); addEventListener('resize',size);
+  for(let i=0;i<140;i++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+0.8,v:Math.random()*0.0012+0.0006,d:Math.random()*6});
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const tick=t=>{ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.9)';
+    for(const f of fl){if(!still){f.y+=f.v;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
+      const x=(f.x+Math.sin(t/1500+f.d)*0.01)*W;ctx.beginPath();ctx.arc(x,f.y*H,f.r*devicePixelRatio,0,7);ctx.fill()}
+    if(!still)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+
+  // árbol animado
+  const P=[[182,96],[160,124],[208,132],[232,150],[150,176],[132,196],[244,206],[266,228],[126,258],[104,280],[280,284],[300,308],[98,330],[82,352],[300,350],[332,370],[262,392]];
+  const cr=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6},${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6},${c[0]} ${c[1]}`}return d};
+  const rib=document.getElementById('rib'),ribh=document.getElementById('ribh'),D=cr(P);
+  rib.setAttribute('d',D);ribh.setAttribute('d',D);
+  const len=rib.getTotalLength();
+  const rays=document.getElementById('rays');let rs='';
+  for(let k=0;k<12;k++){const a=k*Math.PI/6,r1=24,r2=k%2?32:40;rs+=`<line x1="${182+Math.cos(a)*r1}" y1="${68+Math.sin(a)*r1}" x2="${182+Math.cos(a)*r2}" y2="${68+Math.sin(a)*r2}" style="animation-delay:${k*.13}s"/>`}
+  rays.innerHTML=rs;
+  const fr=[.12,.27,.43,.6,.79],hg=document.getElementById('hearts');
+  hg.innerHTML=fr.map(f=>{const q=rib.getPointAtLength(len*f);return `<path class="hrt" d="M${q.x} ${q.y+9}l-11-11a7 7 0 0 1 11-9 7 7 0 0 1 11 9z" fill="url(#hg)"/>`}).join('');
+  const hs=[...hg.children],wr=document.getElementById('wrr'),fe=document.getElementById('feliz'),ft=document.getElementById('foot');
+  const DUR=3200;let t0=null;
+  const run=()=>{t0=null;hs.forEach(h=>h.classList.remove('on'));fe.classList.remove('show');ft.style.opacity=0;wr.setAttribute('width',0);requestAnimationFrame(step)};
+  const step=t=>{if(t0===null)t0=t;const k=Math.min(1,(t-t0)/DUR),e=1-Math.pow(1-k,2);
+    [rib,ribh].forEach(r=>{r.style.strokeDasharray=len;r.style.strokeDashoffset=len*(1-e)});
+    hs.forEach((h,i)=>{if(e>=fr[i])h.classList.add('on')});
+    if(k>.85)fe.classList.add('show');
+    const w=Math.max(0,Math.min(1,(t-t0-DUR*.9)/1800));wr.setAttribute('width',360*w);
+    if(w>=1)ft.style.opacity=1;
+    if(w<1)requestAnimationFrame(step)};
+  if(still){[rib,ribh].forEach(r=>r.style.strokeDashoffset=0);hs.forEach(h=>h.classList.add('on'));fe.classList.add('show');wr.setAttribute('width',360);ft.style.opacity=1}
+  else setTimeout(run,700);
+  document.getElementById('tree').addEventListener('click',()=>{if(!still)run()});
+  const mus=document.getElementById('mus'),mb=document.getElementById('mbtn'),mh=document.getElementById('mhint');
+  const setB=on=>{mb.textContent=on?'♪ Pausar':'♪ Música';mb.setAttribute('aria-pressed',on)};
+  const play=()=>mus.play().then(()=>{setB(true);mh.style.display='none'}).catch(()=>{});
+  mb.addEventListener('click',e=>{e.stopPropagation();if(mus.paused)play();else{mus.pause();setB(false)}});
+  const first=()=>{if(mus.paused)play();removeEventListener('pointerdown',first)};
+  addEventListener('pointerdown',first);
+  play();
+}
+</script>
+</body>
+</html>
