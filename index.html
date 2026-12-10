@@ -118,18 +118,7 @@ h1{margin:0;font:400 clamp(44px,13vw,110px)/1.15 'Pacifico',cursive;--a:#e8525e;
 <div class="ground"></div>
 <audio id="mus" src="musica.mp3" loop preload="auto"></audio>
 <button class="mbtn" id="mbtn" type="button" aria-pressed="false">♪ Música</button>
-<style>
-.gift{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 80% at 50% 30%,#163a6b,#0b1d3a 70%);color:#fff;border:0;width:100%;font:inherit;cursor:pointer;transition:opacity .7s,visibility .7s}
-.gift.off{opacity:0;visibility:hidden}
-.box{width:150px;height:150px;position:relative;animation:shake 1.4s ease-in-out infinite}
-@keyframes shake{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}}
-.gift p{margin:0;font:600 clamp(20px,5.5vw,28px) 'Fredoka',sans-serif;color:#ffe9c7}
-.gift small{font-size:15px;color:#c9d6f0}
-</style>
-<button class="gift" id="gift" type="button" aria-label="Abrir la tarjeta navideña con música">
-  <svg class="box" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="40" width="76" height="54" rx="5" fill="#c0262f"/><rect x="6" y="28" width="88" height="18" rx="4" fill="#e8525e"/><rect x="44" y="28" width="12" height="66" fill="#f2c14e"/><path d="M50 28C36 6 18 12 26 24c5 6 24 4 24 4zm0 0C64 6 82 12 74 24c-5 6-24 4-24 4z" fill="#f2c14e"/></svg>
-  <p>¡Tienes un regalo!</p><small>Toca para abrirlo 🎁</small>
-</button>
+
 
 <script>
 {
@@ -180,12 +169,9 @@ h1{margin:0;font:400 clamp(44px,13vw,110px)/1.15 'Pacifico',cursive;--a:#e8525e;
   const setB=on=>{mb.textContent=on?'♪ Pausar':'♪ Música';mb.setAttribute('aria-pressed',on)};
   const play=()=>mus.play().then(()=>{setB(true);mh.style.display='none'}).catch(()=>{});
   mb.addEventListener('click',e=>{e.stopPropagation();if(mus.paused)play();else{mus.pause();setB(false)}});
-  const first=()=>{if(mus.paused)play();removeEventListener('pointerdown',first)};
-  addEventListener('pointerdown',first);
-  const gift=document.getElementById('gift');
-  gift.addEventListener('click',()=>{play();gift.classList.add('off');if(!still)run();
-    document.querySelectorAll('.card *').forEach(e=>{e.style.animationName='none';void e.offsetWidth;e.style.animationName=''})});
-  play();setTimeout(()=>{if(!mus.paused)gift.classList.add('off')},600);
+  const first=()=>{if(mus.paused)play()};
+  addEventListener('pointerdown',first);addEventListener('touchstart',first,{passive:true});addEventListener('keydown',first);
+  play();
 }
 </script>
 </body>
